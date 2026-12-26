@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Twiggy Genie — MCP food ordering starter
 
 A runnable reference implementation of the Twiggy challenge using FastAPI, SQLite (easy local start), FastMCP Streamable HTTP, a LangGraph ReAct agent with LLM tool calling, and a Next.js chat UI.
@@ -159,3 +160,7 @@ The API, LangGraph agent and MCP server expose `update_cart_quantity` and `remov
 
 ## Known rubric gaps — read before submission
 This is an improved starter implementation, not a claim of full rubric compliance. The bundled data is a small demo seed; the organizer's 120-restaurant/3,000-dish dataset must be supplied and imported. ETA still uses a fixed travel-time approximation. `backend/evals.py` runs local deterministic API regression checks, not 25+ labeled end-to-end intent runs or the hidden MCP evaluation. Real MCP-client interoperability, deployment, PostgreSQL/migrations, durable LangGraph checkpoints, and comprehensive adversarial prompt-injection tests remain to be completed. Do not report unmeasured scores.
+=======
+# twiggy-genie
+I-powered food ordering assistant using FastAPI, LangGraph, Gemini and MCP.Your food cravings, one smart conversation away! 🍔✨ Twiggy Genie is an AI-powered food ordering assistant that makes discovering dishes, managing your cart, and placing orders effortless.
+>>>>>>> origin/main
