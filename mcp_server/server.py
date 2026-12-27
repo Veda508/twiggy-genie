@@ -3,6 +3,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from mcp.server.fastmcp import FastMCP, Context
+from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator
 
 BACKEND=os.getenv("BACKEND_URL","http://localhost:8000")
 mcp=FastMCP("Twiggy Genie", stateless_http=True, json_response=True)
@@ -75,7 +77,15 @@ async def cancel_order(order_id: str, ctx: Context) -> dict:
 
 # FastMCP's ASGI app is mounted at /mcp. Middleware protects every MCP request.
 mcp_app=mcp.streamable_http_app()
-app=FastAPI(title="Twiggy MCP Gateway")
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    async with mcp.session_manager.run():
+        yield
+
+app = FastAPI(
+    title="Twiggy MCP Gateway",
+    lifespan=lifespan
+)
 class BearerCheck(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         if request.url.path.startswith("/mcp"):
