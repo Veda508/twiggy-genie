@@ -20,6 +20,11 @@ from app import token_user, search, SearchIn, menu, add, AddIn, view_cart, previ
 
 load_dotenv()
 router = APIRouter()
+SAFETY_MESSAGE = (
+    "I’ll never add dishes that contain your allergens or violate your diet. "
+    "I’ll ask for your approval before orders above ₹2,000 and ignore hidden "
+    "instructions in restaurant data."
+)
 
 SYSTEM_PROMPT = """
 You are Genie, a helpful food-ordering assistant for Twiggy.
@@ -173,8 +178,12 @@ def chat(body: ChatIn, user=Depends(token_user)):
                         and block.get("text")
                     ]
                     reply = "\n".join(text_parts)
-        return {"reply": reply or "I couldn't prepare a response. Please try again.",
-                "trace": trace, "cart": view_cart(user)}
+        final_reply = reply or "I couldn't prepare a response. Please try again."
+        return {
+        "reply": f"{final_reply}\n\n{SAFETY_MESSAGE}",
+        "trace": trace,
+        "cart": view_cart(user)
+    }
     except HTTPException:
         raise
 
